@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตรวจสอบป้ายทะเบียนรถ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <span class="hero-badge">🛡</span>
+      <h1>ตรวจสอบป้ายทะเบียนรถ</h1>
+      <p>อัปโหลดรูปป้ายทะเบียน เพื่อตรวจสอบหมายเลข จังหวัด ประเภท และลักษณะการใช้งาน</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card" id="mainCard">
+      <div class="upload-panel" id="uploadPanel">
+        <div class="upload-icon">⤴</div>
+        <h2>อัปโหลดรูปป้ายทะเบียน</h2>
+        <p>ลากวางไฟล์ หรือคลิกเพื่อเลือก</p>
+
+        <label for="imageInput" class="choose-btn">ถ่ายรูปจากกล้อง / เลือกรูป</label>
+        <input id="imageInput" type="file" accept="image/*" capture="environment" hidden />
+
+        <div id="previewWrap" class="preview-wrap hidden">
+          <img id="previewImage" alt="preview" />
+        </div>
+
+        <button id="analyzeBtn" class="primary-btn" disabled>วิเคราะห์ป้ายทะเบียน</button>
+      </div>
+
+      <div class="result-panel hidden" id="resultPanel">
+        <div class="image-result-box">
+          <button class="close-btn" id="resetTopBtn" title="ล้างผล">✕</button>
+          <canvas id="resultCanvas"></canvas>
+        </div>
+
+        <div class="plate-box">
+          <div class="plate-number" id="plateNumber">-</div>
+          <div class="plate-sub" id="plateProvince">-</div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span>จังหวัด</span>
+            <strong id="metaProvince">-</strong>
+          </div>
+          <div class="meta-item">
+            <span>ประเภท</span>
+            <strong id="metaType">-</strong>
+          </div>
+          <div class="meta-item">
+            <span>สีป้าย</span>
+            <strong id="metaColor">-</strong>
+          </div>
+          <div class="meta-item">
+            <span>การใช้งาน</span>
+            <strong id="metaUsage">-</strong>
+          </div>
+        </div>
+
+        <button class="secondary-btn" id="resetBtn">ตรวจสอบป้ายใหม่</button>
+      </div>
+
+      <p class="status" id="statusText">* ระบบจำลองรอการเชื่อมต่อโมเดล Roboflow</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

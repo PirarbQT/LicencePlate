@@ -1,0 +1,275 @@
+:root {
+  --bg: #e8eaee;
+  --blue-900: #123f9c;
+  --blue-800: #1f4fae;
+  --blue-700: #285dbc;
+  --text-main: #1b2434;
+  --text-sub: #5c6474;
+  --line: #cfd5e2;
+  --card: #f4f5f7;
+  --white: #ffffff;
+  --accent: #ffd046;
+  --danger: #f14d4d;
+  --shadow: 0 10px 25px rgba(24, 42, 87, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Kanit", sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+.hero {
+  position: relative;
+  min-height: 255px;
+  padding: 20px 16px 60px;
+  background:
+    radial-gradient(circle at 18% 90%, rgba(255, 255, 255, 0.08) 0, rgba(255, 255, 255, 0.08) 90px, transparent 91px),
+    radial-gradient(circle at 82% 80%, rgba(255, 255, 255, 0.08) 0, rgba(255, 255, 255, 0.08) 90px, transparent 91px),
+    linear-gradient(180deg, var(--blue-700), var(--blue-900));
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 25, 69, 0.12), rgba(7, 25, 69, 0.45));
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--white);
+  padding-top: 30px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0e2f70;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 10px auto 0;
+  max-width: 640px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.page {
+  margin-top: -24px;
+  padding: 0 16px 28px;
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid #d7dce7;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.upload-panel {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+}
+
+.upload-icon {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #dfe6f3;
+  color: #2c58b2;
+  font-size: 24px;
+}
+
+.upload-panel h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.upload-panel p {
+  margin: 6px 0 16px;
+  color: var(--text-sub);
+}
+
+.choose-btn,
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.choose-btn {
+  display: inline-block;
+  background: #dfe5f1;
+  color: #244f9e;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.primary-btn {
+  background: var(--blue-800);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.primary-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.secondary-btn {
+  margin-top: 12px;
+  background: #d7dae2;
+  color: #1c2d4f;
+  font-weight: 600;
+}
+
+.preview-wrap {
+  margin-bottom: 12px;
+}
+
+.preview-wrap img {
+  width: 100%;
+  max-height: 170px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #d2d8e5;
+  background: #fff;
+}
+
+.image-result-box {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid #c7d1e2;
+  background: #fff;
+  min-height: 160px;
+  overflow: hidden;
+}
+
+#resultCanvas {
+  width: 100%;
+  display: block;
+}
+
+.close-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.plate-box {
+  margin: 12px auto;
+  border: 2px solid #b5c4de;
+  border-radius: 10px;
+  text-align: center;
+  padding: 10px;
+  background: #f9fbff;
+}
+
+.plate-number {
+  font-size: clamp(26px, 5vw, 44px);
+  line-height: 1;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.plate-sub {
+  margin-top: 4px;
+  color: #4f5b70;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.meta-item {
+  border: 1px solid #c9d2e4;
+  border-radius: 10px;
+  padding: 10px;
+  background: #f5f7fb;
+}
+
+.meta-item span {
+  display: block;
+  font-size: 13px;
+  color: #5d6577;
+}
+
+.meta-item strong {
+  font-size: 16px;
+  color: #132447;
+}
+
+.status {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #697080;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 230px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .upload-panel h2 {
+    font-size: 22px;
+  }
+}
