@@ -144,6 +144,17 @@ body {
   margin-bottom: 10px;
 }
 
+.select-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.camera-btn {
+  background: #d6e0f6;
+  color: #17428f;
+}
+
 .primary-btn {
   background: var(--blue-800);
   color: var(--white);

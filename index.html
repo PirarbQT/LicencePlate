@@ -26,8 +26,12 @@
         <h2>อัปโหลดรูปป้ายทะเบียน</h2>
         <p>ลากวางไฟล์ หรือคลิกเพื่อเลือก</p>
 
-        <label for="imageInput" class="choose-btn">ถ่ายรูปจากกล้อง / เลือกรูป</label>
-        <input id="imageInput" type="file" accept="image/*" capture="environment" hidden />
+        <div class="select-actions">
+          <label for="imageInput" class="choose-btn">เลือกรูปจากเครื่อง</label>
+          <label for="cameraInput" class="choose-btn camera-btn">ถ่ายรูปจากกล้อง</label>
+        </div>
+        <input id="imageInput" type="file" accept="image/*" hidden />
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
 
         <div id="previewWrap" class="preview-wrap hidden">
           <img id="previewImage" alt="preview" />

@@ -6,6 +6,7 @@ const ROBFLOW_CONFIG = {
 };
 
 const imageInput = document.getElementById("imageInput");
+const cameraInput = document.getElementById("cameraInput");
 const previewImage = document.getElementById("previewImage");
 const previewWrap = document.getElementById("previewWrap");
 const analyzeBtn = document.getElementById("analyzeBtn");
@@ -26,7 +27,7 @@ const canvasCtx = resultCanvas.getContext("2d");
 
 let selectedFile = null;
 
-imageInput.addEventListener("change", (event) => {
+function onSelectFile(event) {
   const file = event.target.files?.[0];
   if (!file) return;
 
@@ -36,7 +37,10 @@ imageInput.addEventListener("change", (event) => {
   previewWrap.classList.remove("hidden");
   analyzeBtn.disabled = false;
   statusText.textContent = "พร้อมวิเคราะห์รูปป้ายทะเบียน";
-});
+}
+
+imageInput.addEventListener("change", onSelectFile);
+cameraInput.addEventListener("change", onSelectFile);
 
 analyzeBtn.addEventListener("click", async () => {
   if (!selectedFile) return;
